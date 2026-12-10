@@ -50,17 +50,19 @@ public class Utenza
     [Required]
     public string Email { get; set; } = string.Empty;
 
+    [Required]
     [Column("password_hash")]
     [MaxLength(500)]
-    public string? PasswordHash { get; set; }
+    public string PasswordHash { get; set; } = string.Empty;
 
 
     ///
     ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
     ///
+    [Required]
     [Column("password")]
     [MaxLength(255)]
-    public string? Password { get; set; }
+    public string Password { get; set; } = string.Empty;
     ///
     ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
     ///
@@ -72,4 +74,6 @@ public class Utenza
     public ICollection<Azione> Azioni { get; set; } = new HashSet<Azione>();
     
     public ICollection<Segnalazione> Segnalazione { get; set; } = [];
+
+    public ICollection<IdempotencyKey> IdempotencyKeys { get; set; } = [];
 }
