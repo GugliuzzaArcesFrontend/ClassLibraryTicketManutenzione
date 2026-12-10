@@ -50,10 +50,26 @@ public class Utenza
     [Required]
     public string Email { get; set; } = string.Empty;
 
+    [Column("password_hash")]
+    [MaxLength(500)]
+    public string? PasswordHash { get; set; }
+
+
+    ///
+    ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
+    ///
+    [Column("password")]
+    [MaxLength(255)]
+    public string? Password { get; set; }
+    ///
+    ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
+    ///
+
+
     [ForeignKey(nameof(IdRuolo))]
     public Ruolo Ruolo { get; set; } = null!;
 
     public ICollection<Azione> Azioni { get; set; } = new HashSet<Azione>();
     
-    public ICollection<Segnalazione> Segnalazione { get; set; } = new List<Segnalazione>();
+    public ICollection<Segnalazione> Segnalazione { get; set; } = [];
 }
