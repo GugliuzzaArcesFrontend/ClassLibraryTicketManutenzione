@@ -1,9 +1,15 @@
 ﻿namespace ClassLibraryTicketManutenzione.Models;
 
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 [Table("idempotency_keys", Schema = "dbo")]
+[Index(nameof(Key),
+    nameof(IdUtenza),
+    nameof(Endpoint),
+    Name = "idempotency_keys_key_IDX",
+    IsUnique =true)]
 public class IdempotencyKey
 {
     [Key]
@@ -44,6 +50,14 @@ public class IdempotencyKey
     [Required]
     [Column("data_scadenza", TypeName = "datetime2(0)")]
     public DateTime DataScadenza { get; set; }
+    
+    [Required]
+    [Column("stato", TypeName = "varchar(20)")]
+    [MaxLength(20)]
+    public string Stato { get; set; } = "COMPLETED";
+
+    [Column("data_scadenza_prenotazione", TypeName = "datetime2(0)")]
+    public DateTime? DataScadenzaPrenotazione { get; set; }
 
     [ForeignKey(nameof(IdUtenza))]
     public Utenza? Utenza { get; set; }
