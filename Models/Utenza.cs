@@ -56,16 +56,16 @@ public class Utenza
     public string PasswordHash { get; set; } = string.Empty;
 
 
-    ///
-    ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
-    ///
+    //
+    // TODO    ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
+    //
     [Required]
     [Column("password")]
     [MaxLength(255)]
     public string Password { get; set; } = string.Empty;
-    ///
-    ///     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
-    ///
+    //
+    //     ELIMINARE A FINE SVILUPPO DA MODEL E DA TABELLA utenze NEL DB
+    //
 
 
     [ForeignKey(nameof(IdRuolo))]

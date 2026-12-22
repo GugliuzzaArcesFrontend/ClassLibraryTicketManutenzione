@@ -9,6 +9,6 @@ public class LoginDto
     public string Email { get; set; } = string.Empty;
     
     [Required,
-        ] //dovrei creare una regex per caratteri non consentiti
+        ] //TODO creare regex per criteri password o altra validazione
     public string Password { get; set; } = string.Empty;
 }
